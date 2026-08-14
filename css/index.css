@@ -411,31 +411,82 @@ footer .icon-container a:hover {
 		font-size: 1rem;
 	}
 
-	/* Compact nav: show brand + menu toggle; hide links when collapsed. */
-	nav.nav-header .nav-inner {
-		padding: 0 0.75rem;
+	nav.nav-header {
+		padding: 0.25rem;
 	}
 
+	/* Compact nav: show brand + menu toggle; collapse links into a vertically
+	   expanding panel with smooth transition. */
+	nav.nav-header .nav-inner {
+		padding: 0 0.5rem;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.25rem;
+	}
+
+	nav.nav-header .nav-inner .brand a {
+		line-height: 1;
+	}
+
+	/* Ensure the hamburger is visible and sits to the right when links are hidden. */
 	nav.nav-header .nav-inner a.menu-toggle {
 		display: block;
 		font-size: 1.2rem;
+		margin-left: auto;
+		line-height: 1;
+		/* keep it clickable */
+		z-index: 45;
 	}
 
+	/* Nav links become a vertically collapsing panel. Use max-height for animation. */
 	nav.nav-header .nav-inner .nav-links {
 		display: flex;
 		flex-direction: column;
 		gap: 0.5rem;
 		align-items: flex-end;
 		width: 100%;
+		margin-top: 0;
+		max-height: 0;
+		overflow: hidden;
+		opacity: 0;
+		transition:
+			max-height 320ms ease,
+			opacity 220ms ease,
+			transform 220ms ease;
+		transform-origin: top right;
+	}
+
+	/* When collapsed keep links hidden; when expanded animate them open. */
+	nav.nav-header.collapsed .nav-inner .nav-links {
+		max-height: 0;
+		opacity: 0;
+	}
+
+	nav.nav-header:not(.collapsed) .nav-inner .nav-links {
+		/* large enough to show all links comfortably */
+		max-height: 420px;
+		opacity: 1;
 		margin-top: 0.5rem;
 	}
 
-	nav.nav-header.collapsed .nav-inner .nav-links {
-		display: none;
+	nav.nav-header .nav-inner .nav-links a {
+		padding: 0.25rem 0;
 	}
 
-	nav.nav-header .nav-inner .nav-links a {
-		padding: 0.5rem 0;
+	/* Theme toggle hidden when menu is collapsed and shown under links when expanded. */
+	nav.nav-header .theme-toggle {
+		display: none;
+		order: 4;
+		align-self: flex-end;
+		margin-top: 0.5rem;
+	}
+
+	nav.nav-header .nav-inner > li:last-child {
+		margin-left: auto;
+	}
+
+	nav.nav-header:not(.collapsed) .theme-toggle {
+		display: inline-flex;
 	}
 
 	/* Make project grid single column on small screens */
