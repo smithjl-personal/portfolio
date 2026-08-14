@@ -5,6 +5,32 @@
 	--text-color-secondary: #689dff;
 }
 
+/* Smooth theme transitions for colorable properties. */
+:root,
+[data-theme="light"],
+[data-theme="dark"] {
+	transition:
+		background-color 250ms ease,
+		color 250ms ease,
+		border-color 250ms ease;
+}
+
+/* Light theme overrides. Default remains the dark theme so existing layout is unchanged. */
+[data-theme="light"] {
+	--bg-color: #ffffff;
+	--text-color-primary: #0b1220;
+	--text-color-secondary: #0a66ff;
+	--btn-bg: #f2f4f8;
+}
+
+/* Dark theme explicit variables (keeps current look when `data-theme` is dark or absent). */
+[data-theme="dark"] {
+	--bg-color: black;
+	--text-color-primary: white;
+	--text-color-secondary: #689dff;
+	--btn-bg: rgb(18, 18, 18);
+}
+
 html {
 	font-size: 16px;
 }
@@ -147,8 +173,7 @@ div.project-container.game-of-life img.game-of-life-image {
 
 	color: var(--text-color-secondary);
 
-	/* Should this be some variable? */
-	background-color: rgb(18, 18, 18);
+	background-color: var(--btn-bg, rgb(18, 18, 18));
 
 	/* Border. */
 	border-style: outset;

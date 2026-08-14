@@ -4,12 +4,14 @@
  *      You can find the deployemnt at: https://smithjl-personal.github.io/portfolio/
  */
 
-import { getRandomInt, getRandomChar, setCharAt } from "./modules/general.js";
+import { getRandomInt, getRandomChar, setCharAt, initThemeToggle } from "./modules/general.js";
 
 /**
  * This is the main function, it is called after page load.
  */
 function main() {
+	// Initialize theme toggle before visual inits so colors are correct.
+	initThemeToggle();
 	initFadeIn();
 	initJumblers();
 	initSmoothScrollers();
@@ -86,7 +88,7 @@ function initNavbarLinkHighlighting() {
 	const navbar = document.getElementById("main-nav");
 	if (navbar === null) {
 		throw Error(
-			"Could not find the navbar on the document. Did you remove/rename it? Looking for ID `main-nav`."
+			"Could not find the navbar on the document. Did you remove/rename it? Looking for ID `main-nav`.",
 		);
 	}
 
@@ -99,7 +101,7 @@ function initNavbarLinkHighlighting() {
 	}
 	if (!sections.length) {
 		throw Error(
-			"No sections found that correspond to navbar links. Looking for all `section` tags."
+			"No sections found that correspond to navbar links. Looking for all `section` tags.",
 		);
 	}
 
@@ -146,7 +148,7 @@ function initNavbarToggling() {
 	const menuIcon = navbar.querySelector("a.menu-toggle");
 	if (menuIcon === null) {
 		throw Error(
-			"Could not find the menu icon on the dom, so could not attach click event listener."
+			"Could not find the menu icon on the dom, so could not attach click event listener.",
 		);
 	}
 
