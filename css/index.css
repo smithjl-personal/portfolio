@@ -3,6 +3,9 @@
 	--bg-color: black;
 	--text-color-primary: white;
 	--text-color-secondary: #689dff;
+	--accent: #00c2ff;
+	--muted: #9aa8bf;
+	--card-bg: rgba(255, 255, 255, 0.03);
 }
 
 /* Smooth theme transitions for colorable properties. */
@@ -38,7 +41,10 @@ html {
 body {
 	background-color: var(--bg-color);
 	color: var(--text-color-primary);
-	margin: 0 5vw;
+	margin: 0 auto;
+	max-width: 1100px;
+	padding: 0 4vw;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
 }
 a {
 	text-decoration: none;
@@ -52,28 +58,107 @@ a.active {
 
 /* Style the main navbar. */
 nav.nav-header {
-	font-size: 3rem;
-	overflow: hidden;
 	position: sticky;
-	top: 0px;
-}
-nav.nav-header ul {
-	list-style-type: none;
+	top: 0;
+	z-index: 40;
+	background: rgba(2, 6, 23, 0.35);
+	backdrop-filter: blur(6px);
+	-webkit-backdrop-filter: blur(6px);
+	box-shadow: 0 6px 20px rgba(2, 6, 23, 0.45);
+	padding: 0.5rem 0.25rem;
+	border-radius: 10px;
 	display: flex;
-	justify-content: end;
-	margin-top: 2rem;
+	justify-content: center;
 }
-nav.nav-header ul li a {
-	background-color: var(--bg-color);
+nav.nav-header .nav-inner {
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	list-style: none;
+	margin: 0;
+	padding: 0 1rem;
+}
 
-	/* Top needs more padding, so we can hide the text behind the navbar. */
-	padding-top: 3rem;
-	padding-right: 1rem;
-	padding-bottom: 0.5rem;
-	padding-left: 1rem;
+nav.nav-header .nav-inner .brand a {
+	font-size: 1.6rem;
+	font-weight: 700;
+	color: var(--text-color-primary);
+	text-decoration: none;
 }
-nav.nav-header ul li a.menu-toggle {
+
+nav.nav-header .nav-inner .nav-links {
+	display: flex;
+	gap: 1rem;
+	align-items: center;
+}
+
+nav.nav-header .nav-inner .nav-links a {
+	color: var(--muted);
+	font-weight: 600;
+	padding: 0.5rem 0.75rem;
+	border-radius: 6px;
+}
+
+nav.nav-header .nav-inner .nav-links a:hover,
+nav.nav-header .nav-inner .nav-links a.active {
+	color: var(--text-color-primary);
+	background: linear-gradient(90deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.02));
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+nav.nav-header .nav-inner a.menu-toggle {
 	display: none;
+	color: var(--muted);
+}
+
+/* Theme-aware navbar backgrounds for improved contrast while scrolling */
+[data-theme="light"] nav.nav-header {
+	background: rgba(255, 255, 255, 0.85);
+	box-shadow: 0 6px 20px rgba(2, 6, 23, 0.08);
+	border: 1px solid rgba(2, 6, 23, 0.06);
+}
+[data-theme="dark"] nav.nav-header {
+	background: rgba(2, 6, 23, 0.35);
+	box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+	border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+/* Theme toggle styling to ensure visible icon and hit area */
+.theme-toggle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0.25rem 0.5rem;
+	border-radius: 6px;
+	color: var(--muted);
+	min-width: 40px;
+	min-height: 36px;
+	box-sizing: border-box;
+}
+.theme-toggle i {
+	font-size: 18px;
+	line-height: 1;
+}
+.theme-toggle {
+	border: 1px solid transparent;
+}
+
+/* Ensure visibility in light and dark themes */
+[data-theme="light"] .theme-toggle {
+	color: var(--text-color-primary);
+	background: rgba(2, 6, 23, 0.04);
+	border-color: rgba(2, 6, 23, 0.06);
+}
+[data-theme="dark"] .theme-toggle {
+	color: var(--text-color-secondary);
+	background: rgba(255, 255, 255, 0.02);
+	border-color: rgba(255, 255, 255, 0.04);
+}
+.theme-toggle:hover {
+	color: var(--text-color-primary);
+	background: rgba(255, 255, 255, 0.02);
 }
 
 /* Basic fade-in animation. */
@@ -87,9 +172,10 @@ nav.nav-header ul li a.menu-toggle {
 
 /* Styling for sections. */
 section {
-	font-size: 3rem;
+	font-size: 1.3rem;
 	display: flex;
-	min-height: 100vh;
+	min-height: 75vh;
+	padding: 3rem 0;
 }
 
 section#home {
@@ -98,27 +184,34 @@ section#home {
 	align-items: center;
 	text-align: center;
 }
-
 section#about {
 	flex-direction: row;
-	flex-wrap: wrap-reverse;
-
-	/* Centering. */
-	justify-content: space-between;
+	gap: 2rem;
+	align-items: center;
 }
 section#about img#portrait {
-	width: 100%;
-
-	border-style: outset;
-	border-width: 6px;
-	border-radius: 45%;
-	border-color: var(--text-color-secondary);
+	width: 320px;
+	height: 320px;
+	object-fit: cover;
+	border-radius: 14px;
+	box-shadow: 0 12px 30px rgba(2, 6, 23, 0.6);
+	border: 6px solid rgba(255, 255, 255, 0.03);
 }
 section#about div#about-image-container {
-	width: max(35%, 400px);
+	flex: 0 0 340px;
 }
 section#about div#about-text-container {
-	width: max(60%, 500px);
+	flex: 1 1 520px;
+	background: var(--card-bg);
+	padding: 1.5rem;
+	border-radius: 12px;
+}
+section#about h2 {
+	margin-top: 0;
+}
+section#about p {
+	color: var(--muted);
+	line-height: 1.6;
 }
 
 section#projects {
@@ -131,7 +224,8 @@ section .project-button-container {
 div.project-container {
 	display: flex;
 	flex-wrap: wrap;
-	justify-content: space-between;
+	gap: 2rem;
+	align-items: flex-start;
 }
 
 div.project-container.chess-engine {
@@ -141,15 +235,59 @@ div.project-container.chess-engine div.project-description {
 	width: max(65%, 500px);
 }
 div.project-container.chess-engine div.project-image {
-	margin: 5rem 1rem 0 1rem;
-	width: max(30%, 500px);
+	margin: 0;
+	width: 420px;
 }
-div.project-container.chess-engine img.chess-engine-image {
+div.project-container.chess-engine .slideshow {
+	position: relative;
 	width: 100%;
+	height: 280px;
+	overflow: hidden;
+	border-radius: 8px;
+	box-shadow: 0 10px 30px rgba(2, 6, 23, 0.6);
+}
+div.project-container.chess-engine .slideshow img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	opacity: 0;
+	animation: slideShow 12s infinite ease-in-out;
+}
+div.project-container.chess-engine .slideshow img:nth-child(1) {
+	animation-delay: 0s;
+}
+div.project-container.chess-engine .slideshow img:nth-child(2) {
+	animation-delay: 4s;
+}
+div.project-container.chess-engine .slideshow img:nth-child(3) {
+	animation-delay: 8s;
+}
+div.project-container.chess-engine .slideshow img:nth-child(4) {
+	animation-delay: 10s;
+}
 
-	border-style: outset;
-	border-width: 3px;
-	border-color: var(--text-color-secondary);
+@keyframes slideShow {
+	0% {
+		opacity: 0;
+		transform: scale(1.02);
+	}
+	8% {
+		opacity: 1;
+		transform: scale(1);
+	}
+	30% {
+		opacity: 1;
+		transform: scale(1);
+	}
+	38% {
+		opacity: 0;
+		transform: scale(0.98);
+	}
+	100% {
+		opacity: 0;
+	}
 }
 
 div.project-container.game-of-life .project-description {
@@ -185,6 +323,28 @@ div.project-container.game-of-life img.game-of-life-image {
 	text-decoration: none;
 	color: var(--text-color-primary);
 	border-color: var(--text-color-primary);
+	transform: translateY(-3px);
+	box-shadow: 0 8px 24px rgba(2, 6, 23, 0.5);
+}
+
+/* Project cards grid for extensibility */
+.projects-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+	gap: 1.5rem;
+}
+
+.project-card {
+	background: var(--card-bg);
+	padding: 1.25rem;
+	border-radius: 10px;
+	transition:
+		transform 220ms ease,
+		box-shadow 220ms ease;
+}
+.project-card:hover {
+	transform: translateY(-6px);
+	box-shadow: 0 18px 50px rgba(2, 6, 23, 0.6);
 }
 
 /* Animation for first button on the page. */
@@ -233,34 +393,41 @@ footer .icon-container a:hover {
 @media only screen and (max-width: 600px) {
 	/* Tweak the font-size. */
 	html {
-		font-size: 12px;
+		font-size: 13px;
 	}
 	p {
-		font-size: 2rem;
+		font-size: 1rem;
 	}
 
-	/* Tweak navigation position/direction. */
-	nav.nav-header ul {
-		width: 100%;
-		margin: 0px;
-		padding: 0.5rem 0px;
-		background-color: var(--bg-color);
-
-		flex-direction: column;
-		justify-content: center;
-		align-items: end;
-	}
-	nav.nav-header ul li a {
-		padding: 0px;
+	/* Compact nav: show brand + menu toggle; hide links when collapsed. */
+	nav.nav-header .nav-inner {
+		padding: 0 0.75rem;
 	}
 
-	/* Show the menu toggle icon. */
-	nav.nav-header ul li a.menu-toggle {
+	nav.nav-header .nav-inner a.menu-toggle {
 		display: block;
+		font-size: 1.2rem;
 	}
 
-	/* Hide all but the toggle icon when collapsed. */
-	nav.nav-header.collapsed ul li a:not(.menu-toggle) {
+	nav.nav-header .nav-inner .nav-links {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		align-items: flex-end;
+		width: 100%;
+		margin-top: 0.5rem;
+	}
+
+	nav.nav-header.collapsed .nav-inner .nav-links {
 		display: none;
+	}
+
+	nav.nav-header .nav-inner .nav-links a {
+		padding: 0.5rem 0;
+	}
+
+	/* Make project grid single column on small screens */
+	.projects-grid {
+		grid-template-columns: 1fr;
 	}
 }
