@@ -244,8 +244,11 @@ div.project-container.chess-engine div.project-description {
 	width: max(65%, 500px);
 }
 div.project-container.chess-engine div.project-image {
-	margin: 0;
-	width: 420px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	margin: 0 auto;
+	width: min(420px, 100%);
 }
 div.project-container.chess-engine .slideshow {
 	position: relative;
@@ -254,6 +257,7 @@ div.project-container.chess-engine .slideshow {
 	overflow: hidden;
 	border-radius: 8px;
 	box-shadow: 0 10px 30px rgba(2, 6, 23, 0.6);
+	margin: 0 auto;
 }
 div.project-container.chess-engine .slideshow img {
 	position: absolute;
