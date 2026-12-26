@@ -1,227 +1,26 @@
 <!doctype html>
 <html lang="en">
 	<head>
-		<!-- Google tag (gtag.js) (analytics) -->
-		<script async src="https://www.googletagmanager.com/gtag/js?id=G-YRN68MC2CT"></script>
-		<script>
-			window.dataLayer = window.dataLayer || [];
-			function gtag() {
-				dataLayer.push(arguments);
-			}
-			gtag("js", new Date());
-
-			gtag("config", "G-YRN68MC2CT");
-		</script>
-
-		<title>Jessie's Portfolio</title>
-
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-		<link rel="shortcut icon" href="./assets/favicon.ico" type="image/x-icon" />
-		<link rel="icon" href="./assets/favicon.ico" type="image/x-icon" />
-		<link rel="stylesheet" href="./css/index.css" />
-
-		<script type="module" src="./js/index.js"></script>
-
-		<!-- Font-Awesome. -->
-		<link rel="stylesheet" href="./assets/fontawesome/css/fontawesome.min.css" />
-		<link rel="stylesheet" href="./assets/fontawesome/css/brands.min.css" />
-		<link rel="stylesheet" href="./assets/fontawesome/css/solid.min.css" />
+		<meta name="color-scheme" content="light dark" />
+		<title>Jessie's portfolio has moved</title>
+		<link
+			rel="canonical"
+			href="https://personal-hub.smithjl.workers.dev/portfolio"
+		/>
+		<meta
+			http-equiv="refresh"
+			content="0; url=https://personal-hub.smithjl.workers.dev/portfolio"
+		/>
 	</head>
-	<body>
-		<!-- Navigation. -->
-		<nav id="main-nav" class="nav-header collapsed">
-			<ul class="nav-inner">
-				<li class="brand">
-					<a href="#home" class="smooth-scroll">Jessie</a>
-				</li>
-				<li>
-					<a href="javascript:void(0)" class="menu-toggle" aria-label="Toggle menu">
-						<i class="fa-solid fa-bars"></i>
-					</a>
-				</li>
-				<li class="nav-links">
-					<a href="#home" class="smooth-scroll nav-link">Home</a>
-					<a href="#about" class="smooth-scroll nav-link">About</a>
-					<a href="#projects" class="smooth-scroll nav-link">Projects</a>
-					<a href="#contact" class="smooth-scroll nav-link">Contact</a>
-				</li>
-				<li>
-					<a href="#" class="theme-toggle" title="Toggle theme" aria-pressed="false">
-						<i class="fa-solid fa-sun"></i>
-					</a>
-				</li>
-			</ul>
-		</nav>
-
-		<!-- Landing page. -->
-		<section id="home">
-			<h2 class="jumbled fade-in">Hey, I'm Jessie.</h2>
-			<h2 class="jumbled fade-in">I make cool stuff with software.</h2>
-			<a href="#about" role="button" class="btn more-btn smooth-scroll">See more</a>
-		</section>
-
-		<!-- About. -->
-		<section id="about">
-			<div id="about-text-container">
-				<h2>About Me</h2>
-				<p>
-					I'm a passionate lifelong learner who is currently working as a Senior
-					Full-Stack Software Developer. I see something new or interesing, like a new
-					language or framework, then I build a project in it for fun!
-				</p>
-				<p>
-					This website for example, was created because I realized I didn't really have
-					anywhere to show off what I can do. It is written in raw HTML/CSS/JavaScript,
-					along with some <a href="https://fontawesome.com/">Font Awesome</a> icons. You
-					can inspect the source code for it
-					<a href="https://github.com/smithjl-personal/portfolio">here</a> if you are
-					curious.
-				</p>
-			</div>
-		</section>
-
-		<!-- Projects. -->
-		<section id="projects">
-			<div class="projects-grid">
-				<div class="project-container game-of-life project-card">
-					<div class="project-description">
-						<h2>The Game of Life</h2>
-						<p>
-							This is a game John Conway came up with in 1970. The game has a two
-							dimensional grid of live/dead cells, and each cell interacts with its
-							eight neighbors. There are only four rules in the game. See the demo or
-							<a href="https://en.wikipedia.org/wiki/Conway's_Game_of_Life#Rules"
-								>the wiki page</a
-							>
-							for more detail.
-						</p>
-						<p>
-							With only these four rules, incredible things can happen. This is a
-							beautiful example of <i>emergence</i>; where complex or intricate
-							systems can arise from simple ones. In other words, the whole is greater
-							than the sum of its parts.
-						</p>
-						<p>
-							I created this with <a href="https://p5js.org/">P5.js</a> to help draw
-							on the canvas, <a href="https://getbootstrap.com/">Bootstrap</a> for
-							styling some of the controls, and raw HTML/CSS/JavaScript for the rest.
-							Check out the site, a live demo is available.
-						</p>
-						<p class="project-button-container">
-							<a
-								class="btn"
-								role="button"
-								href="https://smithjl-personal.github.io/game-of-life/"
-							>
-								<i class="fa-solid fa-thin fa-eye"></i>
-								Demo
-							</a>
-							<a
-								class="btn"
-								role="button"
-								href="https://github.com/smithjl-personal/game-of-life"
-							>
-								<i class="fa-solid fa-thin fa-code"></i>
-								Code
-							</a>
-						</p>
-					</div>
-					<div class="project-image">
-						<img
-							class="game-of-life-image"
-							src="./assets/game-of-life-example.gif"
-							alt="A GIF of a simulation of John Conway's Game of Life running."
-						/>
-					</div>
-				</div>
-				<div class="project-container chess-engine project-card">
-					<div class="project-description">
-						<h2>Chess Engine</h2>
-						<p>
-							I have heard many good things about
-							<a href="https://www.rust-lang.org/">Rust</a> (the programming
-							language). I decided I needed to see what the hype was for myself. I
-							also happen to have a passion for chess. So the only logical thing to do
-							was learn Rust and build a chess engine from scratch! The bot is playing
-							as black in the images.
-						</p>
-						<p>
-							The engine uses bitboards, alpha-beta pruning, zobrist-hashes, lookup
-							tables, iterative deepening, and many more features. It also interacts
-							with the Lichess Bot API; so the engine can be played against on their
-							site with their UI. The engine is also asynchronous, so it can play
-							multiple games at once.
-						</p>
-						<p>
-							Sadly the bot is not running 24/7 because, well, servers aren't cheap.
-							I'm happy to run the bot on my machine for anyone interested in facing
-							it though! But the readme in the repository provides details on how to
-							run the bot with other accounts if needed.
-						</p>
-						<p class="project-button-container">
-							<a
-								class="btn"
-								role="button"
-								href="https://github.com/smithjl-personal/chess-engine"
-							>
-								<i class="fa-solid fa-thin fa-code"></i>
-								Code
-							</a>
-						</p>
-					</div>
-					<div class="project-image">
-						<div class="slideshow">
-							<img
-								src="./assets/chess-engine-0.png"
-								alt="Me playing a chess game against the bot. The bot has just played rxf2+, I go kh3."
-							/>
-							<img
-								src="./assets/chess-engine-1.png"
-								alt="The bot goes rg2, preventing my escape."
-							/>
-							<img
-								src="./assets/chess-engine-2.png"
-								alt="I try to trick the bot by going rg1."
-							/>
-							<img
-								src="./assets/chess-engine-3.png"
-								alt="The bot ignores me and plays qg4#. Checkmate."
-							/>
-						</div>
-					</div>
-				</div>
-
-				<!-- TODO: Add a third project. Work in progress! -->
-			</div>
-		</section>
-
-		<!-- Contact. -->
-		<section id="contact">
-			<div>
-				<h2>Like what you see?</h2>
-				<p>
-					The best way to reach out to me is via
-					<a href="https://www.linkedin.com/in/jessieleesmith/">LinkedIn</a>. There, you
-					can find my most updated resume along with my work history. Send me a message
-					and say hello!
-				</p>
-			</div>
-		</section>
-
-		<!-- Footer. -->
-		<footer>
-			<div class="icon-container">
-				<a href="https://www.linkedin.com/in/jessieleesmith/">
-					<i class="fa-3x fa-brands fa-linkedin"></i>
-				</a>
-				<a href="https://github.com/smithjl-personal">
-					<i class="fa-3x fa-brands fa-github"></i>
-				</a>
-			</div>
-
-			<div>All rights reserved.</div>
-		</footer>
+	<body style="font-family: system-ui, sans-serif; padding: 2rem">
+		<h1>Jessie's portfolio has moved</h1>
+		<p>
+			If the new page doesn't open by itself,
+			<a href="https://personal-hub.smithjl.workers.dev/portfolio"
+				>open it here</a
+			>.
+		</p>
 	</body>
 </html>
